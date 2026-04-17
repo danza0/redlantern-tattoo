@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { useState, useEffect } from "react";
 import {
@@ -13,7 +14,6 @@ import { Button } from "@/components/ui/button";
 import { BookNowSheet } from "@/components/site/book-now-sheet";
 import { Menu, Share2, AtSign, MapPin } from "lucide-react";
 import { SITE } from "@/content/site";
-import { CatMascotPlaceholder } from "@/components/shared/cat-mascot";
 
 const NAV_LINKS = [
   { label: "Home", href: "/" },
@@ -53,16 +53,25 @@ export function Header() {
           {/* Logo */}
           <Link
             href="/"
-            className="flex items-center gap-3 group focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#B91C1C] rounded-sm"
+            className="flex items-center gap-2.5 group focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C9A14A] rounded-sm"
             aria-label="Red Lantern Tattoo — home"
           >
-            <div className="w-10 h-10 shrink-0">
-              <CatMascotPlaceholder size="sm" showGlow={false} />
-            </div>
-            <span className="font-display text-lg leading-tight hidden sm:block">
-              <span className="text-[#B91C1C]">Red</span>{" "}
-              <span className="text-foreground">Lantern</span>
-            </span>
+            <Image
+              src="/brand/logo.png"
+              alt=""
+              width={40}
+              height={40}
+              priority
+              className="w-9 h-9 object-contain drop-shadow-[0_0_8px_rgba(185,28,28,0.35)]"
+            />
+            <Image
+              src="/brand/wordmark.png"
+              alt="Red Lantern Tattoo"
+              width={520}
+              height={140}
+              priority
+              className="h-7 sm:h-8 w-auto hidden xs:block"
+            />
           </Link>
 
           {/* Desktop nav */}

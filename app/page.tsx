@@ -6,6 +6,7 @@ import { MapSection } from "@/components/home/map";
 import { FaqSection } from "@/components/home/faq";
 import { CtaBand } from "@/components/home/cta-band";
 import { AboutIntro } from "@/components/home/about-intro";
+import { StudioGallery } from "@/components/home/studio-gallery";
 
 export const metadata: Metadata = {
   title: "Red Lantern Tattoo & Piercing | Victoria BC",
@@ -25,6 +26,7 @@ export default function HomePage() {
 
       <Hero />
       <AboutIntro />
+      <StudioGallery />
       <ArtistsStrip />
       <Reviews />
       <MapSection />

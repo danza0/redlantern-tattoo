@@ -6,6 +6,7 @@ import { Footer } from "@/components/site/footer";
 import { Toaster } from "@/components/ui/sonner";
 import { ThemeProvider } from "@/components/site/theme-provider";
 import { LocalBusinessJsonLd } from "@/components/shared/json-ld";
+import { LetsChatButton } from "@/components/shared/lets-chat-button";
 
 const displayFont = Bungee({
   weight: "400",
@@ -80,6 +81,7 @@ export default function RootLayout({
             {children}
           </main>
           <Footer />
+          <LetsChatButton />
           <Toaster position="bottom-center" />
         </ThemeProvider>
       </body>
