@@ -1,0 +1,215 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@custom-variant dark (&:is(.dark *));
+
+/* ─── Red Lantern Design Tokens ─────────────────────────────── */
+@theme inline {
+  /* shadcn required aliases */
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-body);
+  --font-mono: var(--font-geist-mono);
+  --font-heading: var(--font-display);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+
+  /* Brand tokens */
+  --color-brand-red: var(--brand-red);
+  --color-brand-red-dark: var(--brand-red-dark);
+  --color-brand-gold: var(--brand-gold);
+  --color-brand-cream: var(--brand-cream);
+  --color-brand-ink: var(--brand-ink);
+}
+
+/* ─── Dark theme (default) ───────────────────────────────────── */
+:root {
+  /* Brand palette */
+  --brand-red: #B91C1C;
+  --brand-red-dark: #8B0000;
+  --brand-gold: #C9A14A;
+  --brand-cream: #F5EFE4;
+  --brand-ink: #141012;
+
+  /* Dark-mode shadcn tokens (site is dark by default) */
+  --background: oklch(0.115 0.008 320);     /* warm off-black #141012 */
+  --foreground: oklch(0.945 0.018 80);      /* cream #F5EFE4 */
+  --card: oklch(0.155 0.008 320);
+  --card-foreground: oklch(0.945 0.018 80);
+  --popover: oklch(0.155 0.008 320);
+  --popover-foreground: oklch(0.945 0.018 80);
+  --primary: oklch(0.485 0.205 26);         /* lacquer red #B91C1C */
+  --primary-foreground: oklch(0.985 0 0);
+  --secondary: oklch(0.20 0.008 320);
+  --secondary-foreground: oklch(0.945 0.018 80);
+  --muted: oklch(0.20 0.008 320);
+  --muted-foreground: oklch(0.68 0.015 80);
+  --accent: oklch(0.20 0.008 320);
+  --accent-foreground: oklch(0.945 0.018 80);
+  --destructive: oklch(0.577 0.245 27.325);
+  --border: oklch(1 0 0 / 10%);
+  --input: oklch(1 0 0 / 12%);
+  --ring: oklch(0.485 0.205 26);            /* red focus ring */
+  --radius: 0.5rem;
+  --chart-1: oklch(0.87 0 0);
+  --chart-2: oklch(0.556 0 0);
+  --chart-3: oklch(0.439 0 0);
+  --chart-4: oklch(0.371 0 0);
+  --chart-5: oklch(0.269 0 0);
+  --sidebar: oklch(0.155 0.008 320);
+  --sidebar-foreground: oklch(0.945 0.018 80);
+  --sidebar-primary: oklch(0.485 0.205 26);
+  --sidebar-primary-foreground: oklch(0.985 0 0);
+  --sidebar-accent: oklch(0.20 0.008 320);
+  --sidebar-accent-foreground: oklch(0.945 0.018 80);
+  --sidebar-border: oklch(1 0 0 / 10%);
+  --sidebar-ring: oklch(0.485 0.205 26);
+}
+
+/* ─── Light theme override ───────────────────────────────────── */
+.light {
+  --background: oklch(0.945 0.018 80);      /* cream #F5EFE4 */
+  --foreground: oklch(0.115 0.008 320);     /* ink #141012 */
+  --card: oklch(0.97 0.012 80);
+  --card-foreground: oklch(0.115 0.008 320);
+  --popover: oklch(0.97 0.012 80);
+  --popover-foreground: oklch(0.115 0.008 320);
+  --primary: oklch(0.485 0.205 26);
+  --primary-foreground: oklch(0.985 0 0);
+  --secondary: oklch(0.90 0.015 80);
+  --secondary-foreground: oklch(0.115 0.008 320);
+  --muted: oklch(0.90 0.015 80);
+  --muted-foreground: oklch(0.40 0.008 320);
+  --accent: oklch(0.90 0.015 80);
+  --accent-foreground: oklch(0.115 0.008 320);
+  --border: oklch(0.115 0.008 320 / 15%);
+  --input: oklch(0.115 0.008 320 / 12%);
+  --ring: oklch(0.485 0.205 26);
+  --sidebar: oklch(0.93 0.018 80);
+  --sidebar-foreground: oklch(0.115 0.008 320);
+  --sidebar-primary: oklch(0.485 0.205 26);
+  --sidebar-primary-foreground: oklch(0.985 0 0);
+  --sidebar-accent: oklch(0.90 0.015 80);
+  --sidebar-accent-foreground: oklch(0.115 0.008 320);
+  --sidebar-border: oklch(0.115 0.008 320 / 15%);
+}
+
+/* ─── Base styles ────────────────────────────────────────────── */
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+
+  html {
+    @apply font-sans scroll-smooth;
+    font-size: 16px;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    min-height: 100dvh;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-display);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    line-height: 1.1;
+  }
+}
+
+/* ─── Utilities ──────────────────────────────────────────────── */
+@layer utilities {
+  /* Red glow effect used on the cat mascot and CTAs */
+  .glow-red {
+    box-shadow: 0 0 20px 4px rgba(185, 28, 28, 0.4),
+                0 0 60px 12px rgba(185, 28, 28, 0.15);
+  }
+
+  .glow-red-text {
+    text-shadow: 0 0 20px rgba(185, 28, 28, 0.6);
+  }
+
+  /* Rice-paper grain overlay */
+  .grain {
+    position: relative;
+  }
+  .grain::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.035;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+    background-size: 200px 200px;
+    z-index: 1;
+  }
+
+  /* Gold hairline divider */
+  .gold-line {
+    border-color: #C9A14A;
+    opacity: 0.4;
+  }
+
+  /* Heading size scale */
+  .text-display {
+    font-size: clamp(3rem, 8vw, 7.5rem);
+    line-height: 1.0;
+    font-family: var(--font-display);
+    font-weight: 700;
+  }
+
+  .text-headline {
+    font-size: clamp(2rem, 4vw, 3.5rem);
+    line-height: 1.1;
+    font-family: var(--font-display);
+    font-weight: 700;
+  }
+
+  /* Focus ring that works on dark backgrounds */
+  .focus-visible-ring {
+    @apply focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#B91C1C];
+  }
+}
+
+/* ─── Reduced motion ─────────────────────────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
